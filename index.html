@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Monthsary 💖</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333333;
+            text-align: center;
+        }
+
+        section {
+            padding: 50px 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            display: none;
+            /* Hide all sections initially */
+        }
+
+        section:first-of-type {
+            display: block;
+            /* Show the first section */
+        }
+
+        h1,
+        h2 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Typography */
+        .playlist-script {
+            font-family: 'Playlist Script', cursive;
+        }
+
+        .montserrat-light {
+            font-family: 'Montserrat Light', sans-serif;
+            font-weight: 300;
+        }
+
+        .montserrat-regular {
+            font-weight: 400;
+        }
+
+        .montserrat-semibold {
+            font-weight: 600;
+        }
+
+        .montserrat-bold {
+            font-weight: 700;
+        }
+
+        .montserrat-italic {
+            font-style: italic;
+        }
+
+        /* Colors */
+        .pink {
+            color: #FF6B81;
+        }
+
+        .peach {
+            color: #FFD6D6;
+        }
+
+        /* Backgrounds */
+        .bg-gradient-pink-peach {
+            background: linear-gradient(to right, #FFD6D6, #FFB6C1);
+        }
+
+        .bg-soft-pastel-pink {
+            background-color: #FFE3E8;
+        }
+
+        .bg-light-cream {
+            background-color: #FFF4F0;
+        }
+
+        .bg-soft-lavender {
+            background-color: #E6CFE6;
+        }
+
+        .bg-gradient-pastel-pink {
+            background: linear-gradient(to bottom, #FFD6D6, #FFB6C1);
+        }
+
+        .bg-pastel-rainbow {
+            background: linear-gradient(to right, #FFD6D6, #FFE3E8, #E6CFE6);
+        }
+
+        .bg-soft-pink {
+            background-color: #FFE3E8;
+        }
+
+        /* Buttons */
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FF6B81;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+            /* Added margin for spacing */
+        }
+
+        .button:hover {
+            background-color: #E05A6F;
+        }
+
+        /* Section-specific Styles */
+        #hero {
+            padding: 100px 20px;
+        }
+
+        #hero h1 {
+            font-size: 6em;
+            line-height: 1;
+        }
+
+        #hero p {
+            font-size: 2.5em;
+        }
+
+        #our-story p,
+        #sweet-memories p,
+        #reasons-i-love-you p,
+        #sweet-message p,
+        #looking-ahead p {
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        #closing p {
+            font-size: 1.3em;
+        }
+
+        /* Load Fonts (Google Fonts) */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playlist+Script&display=swap');
+
+        .stickers {
+            margin-top: 20px;
+        }
+
+        .stickers img {
+            max-width: 100px;
+            margin: 0 10px;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #FF6B81;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-event {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-event::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 2px solid #FF6B81;
+            top: 10px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-event:nth-child(odd)::after {
+            left: -10px;
+            right: auto;
+        }
+
+        .timeline-event h3 {
+            margin-bottom: 5px;
+        }
+
+        /* Reasons List Styles */
+        .reasons-list {
+            text-align: left;
+            /* Align the list to the left */
+            margin: 0 auto;
+            /* Center the list horizontally */
+            max-width: 600px;
+            /* Limit the width of the list */
+        }
+
+        .reason {
+            display: flex;
+            /* Use flexbox for layout */
+            align-items: flex-start;
+            /* Align items to the top */
+            margin-bottom: 15px;
+            /* Add spacing between reasons */
+        }
+
+        .reason-number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 25px;
+            color: #FF6B81;
+            margin-right: 10px;
+            /* Add spacing between number and text */
+            flex-shrink: 0;
+            /* Prevent the number from shrinking */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 4em;
+            }
+
+            #hero p {
+                font-size: 1.8em;
+            }
+
+            .timeline::after {
+                left: 3px;
+            }
+
+            .timeline-event::after,
+            .timeline-event:nth-child(odd)::after {
+                left: auto;
+                right: -10px;
+            }
+        }
+    </style>
+   
+</head>
+
+<body>
+
+    <!-- Section 1: Hero / Cover -->
+    <section id="hero" class="bg-gradient-pink-peach animate-fade-in">
+        <h1 class="playlist-script pink" style="font-size: 95px;">Happy 1st Monthsary 💖</h1>
+        <p class="montserrat-light peach" style="font-size: 45px;">To the one who makes my heart smile every day ✨</p>
+        <div class="stickers">
+            <!-- Replace with actual image URLs or sticker content -->
+            <!-- Example:  <img src="heart_sticker.png" alt="Floating Heart"> -->
+        </div>
+        <button class="button" onclick="nextSection('hero')">Next 💌</button>
+    </section>
+
+
+    <!-- Section 3: Sweet Memories -->
+    <section id="sweet-memories" class="bg-light-cream animate-fade-in">
+        <h2 class="playlist-script pink" style="font-size: 60px;">Sweet Memories 💕</h2>
+        <p class="montserrat-light" style="font-size: 35px;">Our first date, our first laugh, our first hug… every moment is precious.</p>
+        <div class="stickers">
+            <!--  <img src="heart_frame.png" alt="Heart Frame"> -->
+        </div>
+        <button class="button" onclick="nextSection('sweet-memories')">Next 💕</button>
+    </section>
+
+    <!-- Section 4: Reasons I Love You -->
+    <section id="reasons-i-love-you" class="bg-soft-lavender animate-fade-in">
+        <h2 class="montserrat-semibold pink" style="font-size: 60px;">Why I Love You 🥰</h2>
+        <p class="montserrat-regular" style="font-size: 35px;">❤️ Your smile lights up my day 😍</p>
+        <p class="montserrat-regular" style="font-size: 35px;">❤️ You’re my best friend and my love 💖</p>
+        <p class="montserrat-regular" style="font-size: 35px;">❤️ Being with you feels like home 🏡</p>
+        <div class="stickers">
+            <!--  <img src="tiny_heart.png" alt="Tiny Heart"> -->
+        </div>
+        <button class="button" onclick="nextSection('reasons-i-love-you')">Next 🥰</button>
+    </section>
+
+    <!-- Section 5: Sweet Message -->
+    <section id="sweet-message" class="bg-gradient-pastel-pink animate-fade-in">
+        <h2 class="playlist-script pink" style="font-size: 60px;">A Little Message ❤️</h2>
+        <p class="montserrat-light" style="font-size: 35px;">To my amazing love, one month has flown by, and every moment has been a gift. Thank you for being you, for all the laughter, and for making my world a brighter place. I love you more than words can say! Happy 1st Monthsary! 🥰</p>
+        <div class="stickers">
+            <!--  <img src="heart_confetti.gif" alt="Heart Confetti"> -->
+        </div>
+        <button class="button" onclick="nextSection('sweet-message')">Next ❤️</button>
+    </section>
+
+    <!-- Section 6: Looking Ahead -->
+    <section id="looking-ahead" class="bg-pastel-rainbow animate-fade-in">
+        <h2 class="montserrat-bold pink" style="font-size: 60px;">To Many More Months Together ✨</h2>
+        <p class="montserrat-regular" style="font-size: 35px;">💖 May our love grow stronger with each passing day</p>
+        <p class="montserrat-regular" style="font-size: 35px;">🌈 I’m excited for all the adventures ahead with you</p>
+        <div class="stickers">
+            <!--  <img src="heart_trail.gif" alt="Heart Trail"> -->
+        </div>
+        <button class="button" onclick="nextSection('looking-ahead')">Next ✨</button>
+    </section>
+
+    <!-- Section 7: Closing / Footer -->
+    <section id="closing" class="bg-soft-pink animate-fade-in">
+        <h1 class="playlist-script pink" style="font-size: 85px;">I Love You 💖</h1>
+        <p class="montserrat-italic" style="font-size: 35px;">Forever and always,</p>
+        <div class="stickers">
+            <!--  <img src="heart_confetti.gif" alt="Heart Confetti"> -->
+        </div>
+        <!-- No "Next" button on the last slide -->
+    </section>
+
+    <script>
+        function nextSection(currentSectionId) {
+            let currentSection = document.getElementById(currentSectionId);
+            let nextSection = currentSection.nextElementSibling;
+
+            if (nextSection) {
+                currentSection.style.display = 'none';
+                nextSection.style.display = 'block';
+            }
+        }
+
+        //Set first section to display at the start
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelector('section').style.display = 'block';
+        });
+
+          // Function to attempt playing the audio and handle potential errors
+          function playAudio() {
+            var audio = document.getElementById("backgroundMusic");
+            audio.play().catch(function(error) {
+              // Autoplay was prevented.
+              console.log("Autoplay prevented: " + error.message);
+              // Optionally, show a button to the user to manually start the audio
+            });
+          }
+
+          // Call the playAudio function when the page loads
+          window.addEventListener('load', playAudio);
+    </script>
+
+</body>
+
+</html>
